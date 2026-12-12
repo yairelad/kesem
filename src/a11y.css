@@ -24,7 +24,7 @@ html.a11y-links a { text-decoration: underline !important; text-underline-offset
 html.a11y-font :is(body, h1, h2, h3, h4, button, input, select, textarea, .font-display, .sign h1) { font-family: Arial, "Segoe UI", sans-serif !important; letter-spacing: 0 !important; }
 html.a11y-font body { line-height: 1.8; }
 
-/* Not "none": toasts and dialogs wait for their animation to end before they leave. */
+/* Not "none": dialogs wait for their animation to end before they leave. */
 html.a11y-still { scroll-behavior: auto !important; }
 html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after {
   animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;

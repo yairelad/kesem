@@ -15,7 +15,7 @@
 
 /* Appearing. "backwards" leaves no transform behind once the animation is over. */
 /* Toasts bring their own animation. */
-.enter, [role="alert"]:not(.Toastify *) { animation: enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.enter, [role="alert"] { animation: enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .fade { animation: fade 0.3s ease backwards; }
 .pop { animation: pop 0.32s cubic-bezier(0.34, 1.8, 0.64, 1) backwards; }
 .grow-in { animation: grow 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: bottom; }
@@ -77,7 +77,7 @@ details[open] > :not(summary) { animation: enter 0.3s ease backwards; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter, .fade, .pop, .grow-in, .stagger > *, .stagger > .pop, [role="alert"]:not(.Toastify *), dialog[open], dialog[open]::backdrop, details[open] > :not(summary) { animation: none; }
+  .enter, .fade, .pop, .grow-in, .stagger > *, .stagger > .pop, [role="alert"], dialog[open], dialog[open]::backdrop, details[open] > :not(summary) { animation: none; }
   dialog, dialog::backdrop, details::details-content { transition: none !important; }
   :where(button, a[href], summary, select):active, .press-soft:active, .check:active { scale: none; }
   .zoom:hover img { scale: none; }

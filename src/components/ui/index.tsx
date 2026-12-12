@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
-import { isStill, useStill } from '../../lib/a11y'
-import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from 'react'
+import { useStill } from '../../lib/a11y'
+import type { ReactNode } from 'react'
 import { useId } from 'react'
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
@@ -15,10 +15,6 @@ type Variant = keyof typeof variants
 export const buttonClass = (variant: Variant = 'primary', size: 'md' | 'lg' = 'md') =>
   cx(buttonBase, variants[variant], size === 'lg' ? 'min-h-13 px-8 text-lg' : 'text-[0.9375rem]')
 
-export function Button({ variant = 'primary', className, type = 'button', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
-  return <button type={type} className={cx(buttonClass(variant), className)} {...props} />
-}
-
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx('rounded-lg border-2 border-line bg-surface p-4 shadow-md sm:p-8', className)}>{children}</div>
 }
@@ -27,36 +23,6 @@ const tones = { neutral: 'bg-sunken text-ink', ok: 'bg-ok-bg text-ok', warn: 'bg
 export type Tone = keyof typeof tones
 export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
   return <span className={cx('inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-semibold', tones[tone])}>{children}</span>
-}
-
-const control = 'min-h-12 w-full min-w-0 rounded-lg border-2 border-control bg-surface px-4 text-ink transition-colors placeholder:text-muted focus:border-brand aria-[describedby]:border-bad aria-[describedby]:bg-bad-bg'
-
-export function Field({ label, error, children }: { label: string; error?: string; children: (id: string, describedBy?: string) => ReactNode }) {
-  const id = useId()
-  return (
-    <div className="grid min-w-0 content-start gap-1">
-      <label htmlFor={id} className="text-sm font-semibold tracking-[0.02em]">{label}</label>
-      {children(id, error ? `${id}-err` : undefined)}
-      {error && <p id={`${id}-err`} className="enter text-sm text-bad">{error}</p>}
-    </div>
-  )
-}
-// A field is described only by its error, so a description means it is invalid.
-const invalid = (describedBy?: string) => (describedBy ? true : undefined)
-export const Input = ({ className, ...p }: ComponentProps<'input'>) => <input aria-invalid={invalid(p['aria-describedby'])} className={cx(control, className)} {...p} />
-export const Select = ({ className, ...p }: ComponentProps<'select'>) => <select aria-invalid={invalid(p['aria-describedby'])} className={cx(control, className)} {...p} />
-export const Textarea = ({ className, ...p }: ComponentProps<'textarea'>) => <textarea aria-invalid={invalid(p['aria-describedby'])} className={cx(control, 'py-3', className)} {...p} />
-
-/** After a refused submit: brings the first field that shows an error to the middle of the screen and focuses it. */
-export function showFirstInvalid(form: EventTarget & Element) {
-  // A tick later, so React has put the error messages on the page.
-  setTimeout(() => {
-    const control = form.querySelector<HTMLElement>('[aria-describedby$="-err"]')
-    if (!control) return
-    const still = isStill()
-    control.focus({ preventScroll: true })
-    control.scrollIntoView({ block: 'center', behavior: still ? 'instant' : 'smooth' })
-  })
 }
 
 /** Text tabs with a coral underline that slides to the active choice. */

@@ -1,0 +1,10 @@
+# For WSL with mirrored networking, where Windows cannot reach Docker's published ports.
+# Use this file on its own:
+#   sudo docker compose -f docker-compose.wsl.yml up -d --build --remove-orphans
+services:
+  web:
+    build: .
+    network_mode: host
+    environment:
+      PORT: "8080"
+    restart: unless-stopped

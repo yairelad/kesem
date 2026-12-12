@@ -34,8 +34,7 @@ export default function AccessibilityMenu() {
   const state = (on: boolean) => (on ? 'border-brand bg-brand text-brand-ink' : 'border-control bg-surface text-ink')
 
   return (
-    // data-a11y: using the menu never counts as leaving a half-filled admin form.
-    <div ref={box} data-a11y className="fixed bottom-[16px] left-[16px] z-40 text-[15px] leading-[1.4]">
+    <div ref={box} className="fixed bottom-[16px] left-[16px] z-40 text-[15px] leading-[1.4]">
       {open && (
         <div id="a11y-panel" role="dialog" aria-labelledby="a11y-title" className="enter absolute bottom-[60px] left-0 grid max-h-[calc(100dvh-100px)] w-[min(290px,calc(100vw-32px))] gap-[12px] overflow-y-auto rounded-[16px] border-2 border-control bg-surface p-[16px] text-ink shadow-lg">
           <div className="flex items-center justify-between gap-[8px]">

@@ -42,12 +42,6 @@
   /* Height of the sticky public header: compact with the menu button, taller with the desktop links. */
   --header-h: 3.875rem;
   color-scheme: light;
-  /* Dashboard toasts in the site's colors. */
-  --toastify-font-family: "Urbanist Variable", "Assistant Variable", system-ui, sans-serif;
-  --toastify-text-color-light: var(--ink);
-  --toastify-color-success: var(--secondary);
-  --toastify-color-error: var(--bad);
-  --toastify-color-warning: var(--tertiary);
 }
 
 @media (min-width: 64rem) {

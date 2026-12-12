@@ -4,7 +4,6 @@ import { navigate } from '../../lib/router'
 import { dismissSplash, showSplash } from '../loader/splash'
 import { usePageResources } from '../loader/usePageResources'
 import { BloomDivider, Brand } from '../ui'
-import BookingHub from '../booking/BookingHub'
 import Backdrop from './Backdrop'
 import Departments from './Departments'
 import Gallery from './Gallery'
@@ -38,8 +37,6 @@ export default function PublicSite() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Departments />
-        <BloomDivider />
-        <BookingHub />
         <BloomDivider />
         <Gallery />
         <BloomDivider />

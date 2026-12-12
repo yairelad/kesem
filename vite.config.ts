@@ -73,11 +73,6 @@ function initialLoader(): Plugin[] {
   ]
 }
 
-// In development and preview the API runs separately (npm run api); in Docker, nginx does this proxying.
-const proxy = { '/api': { target: 'http://127.0.0.1:3001', changeOrigin: false } }
-
 export default defineConfig({
   plugins: [react(), tailwindcss(), localBusinessJsonLd(), initialLoader()],
-  server: { proxy },
-  preview: { proxy },
 })

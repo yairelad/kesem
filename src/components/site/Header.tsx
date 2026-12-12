@@ -1,11 +1,10 @@
 import { List, X } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { config } from '../../config'
+import { useEffect, useRef, useState } from 'react'
 import { useStill } from '../../lib/a11y'
-import { navigate } from '../../lib/router'
+import { config } from '../../config'
 import { openStatus } from '../../lib/time'
-import { Badge, Brand, buttonClass } from '../ui'
+import { Badge, Brand } from '../ui'
 
 function useOpenStatus() {
   const [status, setStatus] = useState(() => openStatus())
@@ -32,7 +31,6 @@ export default function Header() {
   const row = 'press-soft flex min-h-12 items-center border-b-2 border-line font-medium text-ink hover:text-brand'
   // "Open now · closes at…" in full on desktop; on phones the state over a bare 24-hour time.
   const [state, detail] = status.label.split(' · ')
-  const toAdmin = (e: MouseEvent) => { e.preventDefault(); setOpen(false); navigate('/admin') }
 
   // The open menu closes on Escape, a tap outside the header, or when the window grows to desktop width.
   useEffect(() => {
@@ -68,9 +66,7 @@ export default function Header() {
         </a>
         <nav aria-label="ניווט ראשי" className="ms-auto hidden items-center gap-5 lg:flex">
           {sections.map(([id, label]) => <a key={id} href={`#${id}`} className={link}>{label}</a>)}
-          {config.features.enableAdminDashboard && <a href="/admin" onClick={toAdmin} className={link}>ניהול</a>}
         </nav>
-        <a href="#booking" className={`hidden! lg:inline-flex! ${buttonClass()}`}>תיאום ביקור</a>
         <button ref={toggle} type="button" aria-expanded={open} aria-controls={open ? 'mobile-menu' : undefined} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'}
           onClick={() => setOpen(!open)} className="-me-2 grid size-11 shrink-0 place-items-center rounded-md text-ink hover:text-brand lg:hidden">
           {/* Both icons share the cell and turn into one another. */}
@@ -85,8 +81,6 @@ export default function Header() {
         initial={hidden} animate={shown} exit={hidden} transition={still ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}>
         <div className="page stagger grid pb-5">
           {sections.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className={row}>{label}</a>)}
-          <a href="#booking" onClick={() => setOpen(false)} className={row}>תיאום ביקור</a>
-          {config.features.enableAdminDashboard && <a href="/admin" onClick={toAdmin} className={row}>ניהול</a>}
         </div>
       </motion.nav>}
       </AnimatePresence>

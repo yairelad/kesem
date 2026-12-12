@@ -1,4 +1,4 @@
-import { ArrowLeft, MapPin, Phone, Star } from '@phosphor-icons/react'
+import { MapPin, Phone, Star } from '@phosphor-icons/react'
 import type { PointerEvent } from 'react'
 import { asset, config, links, maps } from '../../config'
 import { isStill } from '../../lib/a11y'
@@ -47,7 +47,7 @@ function ripple(e: PointerEvent<HTMLElement>) {
   e.currentTarget.append(wave)
 }
 const live = { onPointerMove: follow, onPointerDown: ripple }
-// On phones the two map buttons share a row under the booking button.
+// On phones the two map buttons share a row under the call button.
 const mapButton = cx(buttonClass('secondary', 'lg'), 'hero-btn hero-btn--nav max-sm:px-3! max-sm:text-base! max-[23rem]:col-span-2')
 
 export default function Hero() {
@@ -62,7 +62,7 @@ export default function Hero() {
         </div>
         <p className="lead max-w-[46ch] text-ink!"><T delay={0.2}>{`חומרי אומנות ויצירה, חרוזים וחלקי תכשיטנות, צמר, בדים, אביזרי תפירה ומתנות ב${maps.addressComponents.locality}.`}</T></p>
         <div className="grid w-full max-w-sm grid-cols-2 gap-3 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center">
-          <a {...live} href="#booking" className={cx(buttonClass('primary', 'lg'), 'hero-btn hero-btn--go col-span-2')}>תיאום ביקור<ArrowLeft aria-hidden /></a>
+          <a {...live} href={links.tel} className={cx(buttonClass('primary', 'lg'), 'hero-btn hero-btn--go col-span-2')}><Phone aria-hidden />התקשרות לחנות</a>
           <a {...live} href={links.maps} target="_blank" rel="noreferrer" className={mapButton}><MapPin aria-hidden />הוראות הגעה</a>
           <a {...live} href={links.waze} target="_blank" rel="noreferrer" className={mapButton}><WazeIcon />ניווט ב-Waze</a>
         </div>

@@ -9,54 +9,7 @@
     "currency": "₪",
     "timeZone": "Asia/Jerusalem"
   },
-  "features": {
-    "bookingMode": "both",
-    "enableSlotPicker": true,
-    "enableStayOrRecurringPicker": true,
-    "enableAdminDashboard": true,
-    "crmModules": [
-      "calendar",
-      "tasks",
-      "clients",
-      "analytics",
-      "supplies"
-    ]
-  },
-  "booking": {
-    "slotMinutes": 30,
-    "slotCapacity": 1,
-    "minNoticeMinutes": 60,
-    "horizonDays": 60,
-    "recurringHorizonDays": 180,
-    "closedDates": [],
-    "services": [
-      {
-        "id": "jewelry",
-        "name": "חרוזים וחלקי תכשיטנות",
-        "durationMin": 30
-      },
-      {
-        "id": "yarn",
-        "name": "צמר וחוטים",
-        "durationMin": 30
-      },
-      {
-        "id": "art",
-        "name": "חומרי אומנות ויצירה",
-        "durationMin": 30
-      },
-      {
-        "id": "sewing",
-        "name": "בדים, אביזרי תפירה וסרטי קישוט",
-        "durationMin": 30
-      },
-      {
-        "id": "gifts",
-        "name": "מתנות",
-        "durationMin": 30
-      }
-    ]
-  },
+  "closedDates": [],
   "departments": [
     {
       "title": "חומרי אומנות ויצירה",
