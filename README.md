@@ -62,6 +62,10 @@ The look follows the Meadowlark design system (`meadowlark/DESIGN.md`).
 
 A visitor sends a request, the server re-checks it and stores it as pending. It appears in `/admin` within 15 seconds while the dashboard is open, and the owner confirms or cancels it there. **Nobody is notified by email, SMS or WhatsApp**, in either direction.
 
+## WSL with mirrored networking
+
+Windows cannot reach Docker's published ports in this mode, so run the single container on the host network with `docker compose -f docker-compose.wsl.yml up -d --build --remove-orphans`, then open `http://127.0.0.1:8080`.
+
 ## Deploy on Render
 
 Create a Web Service from the repo with the Docker runtime. Render builds the last stage of the `Dockerfile`, where the API also serves the site. Set `ADMIN_PASSWORD` in the service's environment and use `/api/health` as the health check path. The database is at `/data/kesem.db`: without a persistent disk mounted on `/data` (paid plans only), bookings and dashboard data are lost on every restart and redeploy.

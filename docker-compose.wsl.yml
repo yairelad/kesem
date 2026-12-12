@@ -1,0 +1,28 @@
+# For WSL with mirrored networking, where Windows cannot reach Docker's published ports.
+# One container on the host network instead. Use this file on its own:
+#   sudo docker compose -f docker-compose.wsl.yml up -d --build --remove-orphans
+# It shares the data volume with docker-compose.yml.
+services:
+  app:
+    build:
+      context: .
+      target: standalone
+    network_mode: host
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      PORT: "8080"
+      # Plain HTTP on the local network, with no proxy in front.
+      COOKIE_SECURE: "false"
+      TRUST_PROXY: "false"
+    volumes:
+      - kesem-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  kesem-data:
