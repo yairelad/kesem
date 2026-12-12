@@ -7,6 +7,7 @@ import { createAuth, rateLimiter } from './auth'
 import { busySpans, createAdminBooking, createPublicBooking } from './bookings'
 import { openDatabase } from './db'
 import { loadDemo, removeDemo } from './demo'
+import { staticSite } from './static'
 import { supplierFields, supplyFields } from './supplies'
 import * as v from './validate'
 
@@ -19,6 +20,9 @@ if (password.length < 12) {
 const host = env.HOST ?? '127.0.0.1'
 const port = Number(env.PORT ?? 3001)
 const trustProxy = env.TRUST_PROXY === 'true'
+// The header the proxy in front overwrites with the visitor's address.
+const ipHeader = env.CLIENT_IP_HEADER ?? 'x-real-ip'
+const site = env.STATIC_DIR ? staticSite(env.STATIC_DIR) : undefined
 
 const db = openDatabase(env.DB_PATH ?? 'data/kesem.db')
 const auth = createAuth(db, password, env.COOKIE_SECURE === 'true')
@@ -30,7 +34,7 @@ const loginGlobal = rateLimiter(50, HOUR / 4)
 const bookingPerIp = rateLimiter(Number(env.BOOKINGS_PER_HOUR ?? 10), HOUR)
 
 function clientIp(req: IncomingMessage) {
-  const forwarded = trustProxy ? req.headers['x-real-ip'] : undefined
+  const forwarded = trustProxy ? req.headers[ipHeader] : undefined
   return (typeof forwarded === 'string' && forwarded) || req.socket.remoteAddress || 'unknown'
 }
 
@@ -129,6 +133,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   const path = (req.url ?? '/').split('?')[0]
   const ip = clientIp(req)
 
+  if (site && (method === 'GET' || method === 'HEAD') && !path.startsWith('/api/')) return site(req, res)
   if (method === 'GET' && path === '/api/health') return send(res, 200, { ok: true })
   if (method === 'GET' && path === '/api/availability') return send(res, 200, { busy: busySpans(db) })
   if (method === 'POST' && path === '/api/bookings') {

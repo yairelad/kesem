@@ -21,3 +21,9 @@ FROM nginx:1.27-alpine AS web
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
+
+# One container for hosts such as Render: the API also serves the site. Last, so it is the default target.
+# Behind Cloudflare, which overwrites CF-Connecting-IP. docker-compose uses the api and web stages above.
+FROM api AS standalone
+COPY --from=build /app/dist ./dist
+ENV STATIC_DIR=/app/dist CLIENT_IP_HEADER=cf-connecting-ip COOKIE_SECURE=true

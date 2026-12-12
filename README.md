@@ -62,6 +62,10 @@ The look follows the Meadowlark design system (`meadowlark/DESIGN.md`).
 
 A visitor sends a request, the server re-checks it and stores it as pending. It appears in `/admin` within 15 seconds while the dashboard is open, and the owner confirms or cancels it there. **Nobody is notified by email, SMS or WhatsApp**, in either direction.
 
+## Deploy on Render
+
+Create a Web Service from the repo with the Docker runtime. Render builds the last stage of the `Dockerfile`, where the API also serves the site. Set `ADMIN_PASSWORD` in the service's environment and use `/api/health` as the health check path. The database is at `/data/kesem.db`: without a persistent disk mounted on `/data` (paid plans only), bookings and dashboard data are lost on every restart and redeploy.
+
 ## Before going live
 
 - **HTTPS is required** on a public address, otherwise the admin password travels unencrypted. Put a TLS proxy or hosting platform in front and set `COOKIE_SECURE=true`. A proxy in front of nginx also makes all visitors share one IP for rate limiting unless nginx is told to trust it (`real_ip` module).
