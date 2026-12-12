@@ -1,0 +1,278 @@
+{
+  "businessName": "קסם האומנות חצור הגלילית",
+  "shortName": "קסם האומנות",
+  "vertical": "retail",
+  "schemaType": "HobbyShop",
+  "locale": {
+    "lang": "he",
+    "dir": "rtl",
+    "currency": "₪",
+    "timeZone": "Asia/Jerusalem"
+  },
+  "features": {
+    "bookingMode": "both",
+    "enableSlotPicker": true,
+    "enableStayOrRecurringPicker": true,
+    "enableAdminDashboard": true,
+    "crmModules": [
+      "calendar",
+      "tasks",
+      "clients",
+      "analytics",
+      "supplies"
+    ]
+  },
+  "booking": {
+    "slotMinutes": 30,
+    "slotCapacity": 1,
+    "minNoticeMinutes": 60,
+    "horizonDays": 60,
+    "recurringHorizonDays": 180,
+    "closedDates": [],
+    "services": [
+      {
+        "id": "jewelry",
+        "name": "חרוזים וחלקי תכשיטנות",
+        "durationMin": 30
+      },
+      {
+        "id": "yarn",
+        "name": "צמר וחוטים",
+        "durationMin": 30
+      },
+      {
+        "id": "art",
+        "name": "חומרי אומנות ויצירה",
+        "durationMin": 30
+      },
+      {
+        "id": "sewing",
+        "name": "בדים, אביזרי תפירה וסרטי קישוט",
+        "durationMin": 30
+      },
+      {
+        "id": "gifts",
+        "name": "מתנות",
+        "durationMin": 30
+      }
+    ]
+  },
+  "departments": [
+    {
+      "title": "חומרי אומנות ויצירה",
+      "photo": "05"
+    },
+    {
+      "title": "חרוזים וחלקי תכשיטנות",
+      "photo": "07"
+    },
+    {
+      "title": "חלקי גולדפילד",
+      "photo": null
+    },
+    {
+      "title": "צמר",
+      "photo": "06"
+    },
+    {
+      "title": "בדים",
+      "photo": null
+    },
+    {
+      "title": "אביזרי תפירה וסרטי קישוט",
+      "photo": "09"
+    },
+    {
+      "title": "מתנות",
+      "photo": null
+    }
+  ],
+  "contact": {
+    "whatsapp": null,
+    "email": null
+  },
+  "shareLink": "https://maps.app.goo.gl/oAz8fMDx1oqjJVAHA",
+  "mapsData": {
+    "id": "ChIJu4UxuvEhHBURufls9G3Yodo",
+    "types": [
+      "jewelry_store",
+      "point_of_interest",
+      "store",
+      "establishment"
+    ],
+    "nationalPhoneNumber": "04-686-0422",
+    "internationalPhoneNumber": "+972 4-686-0422",
+    "formattedAddress": "מעלה חוני המעגל 14, חצור הגלילית",
+    "location": {
+      "latitude": 32.9824702,
+      "longitude": 35.5512321
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=15754110938282523065&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+      "periods": [
+        {
+          "open": {
+            "day": 0,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 0,
+            "hour": 16,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 1,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 1,
+            "hour": 16,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 2,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 2,
+            "hour": 18,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 3,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 3,
+            "hour": 18,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 4,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 4,
+            "hour": 16,
+            "minute": 0
+          }
+        }
+      ],
+      "weekdayDescriptions": [
+        "יום ראשון: 9:00–16:00",
+        "יום שני: 9:00–16:00",
+        "יום שלישי: 9:00–18:00",
+        "יום רביעי: 9:00–18:00",
+        "יום חמישי: 9:00–16:00",
+        "יום שישי: סגור",
+        "יום שבת: סגור"
+      ]
+    },
+    "userRatingCount": 417,
+    "displayName": {
+      "text": "קסם האומנות חצור הגלילית",
+      "languageCode": "iw"
+    },
+    "businessStatus": "OPERATIONAL",
+    "paymentOptions": {
+      "acceptsCreditCards": true,
+      "acceptsDebitCards": true,
+      "acceptsCashOnly": false,
+      "acceptsNfc": true
+    },
+    "accessibilityOptions": {
+      "wheelchairAccessibleParking": true
+    },
+    "reviews": [],
+    "addressComponents": {
+      "streetAddress": "מעלה חוני המעגל 14",
+      "locality": "חצור הגלילית",
+      "region": "מחוז הצפון",
+      "country": "IL"
+    }
+  },
+  "media": {
+    "placesApiPhotos": [],
+    "galleryVideos": [],
+    "galleryPhotos": [
+      {
+        "id": "01",
+        "file": "assets/photos/photo_01.webp",
+        "thumb": "assets/photos/photo_01_sm.webp",
+        "category": "jewelry",
+        "alt": "מדפים עם סלילי תיל לתכשיטנות במגוון צבעים"
+      },
+      {
+        "id": "02",
+        "file": "assets/photos/photo_02.webp",
+        "thumb": "assets/photos/photo_02_sm.webp",
+        "category": "store",
+        "alt": "חזית החנות עם השלט קסם האומנות"
+      },
+      {
+        "id": "03",
+        "file": "assets/photos/photo_03.webp",
+        "thumb": "assets/photos/photo_03_sm.webp",
+        "category": "art",
+        "alt": "מעברים ומדפים של חומרי יצירה בתוך החנות"
+      },
+      {
+        "id": "04",
+        "file": "assets/photos/photo_04.webp",
+        "thumb": "assets/photos/photo_04_sm.webp",
+        "category": "sewing",
+        "alt": "מארז חוטי רקמה בגוונים שונים"
+      },
+      {
+        "id": "05",
+        "file": "assets/photos/photo_05.webp",
+        "thumb": "assets/photos/photo_05_sm.webp",
+        "category": "art",
+        "alt": "מדפי מדבקות, צבעים וחומרי יצירה"
+      },
+      {
+        "id": "06",
+        "file": "assets/photos/photo_06.webp",
+        "thumb": "assets/photos/photo_06_sm.webp",
+        "category": "yarn",
+        "alt": "קיר סלילי חוטים ופקעות צמר"
+      },
+      {
+        "id": "07",
+        "file": "assets/photos/photo_07.webp",
+        "thumb": "assets/photos/photo_07_sm.webp",
+        "category": "jewelry",
+        "alt": "אזור החרוזים וחלקי התכשיטנות"
+      },
+      {
+        "id": "09",
+        "file": "assets/photos/photo_09.webp",
+        "thumb": "assets/photos/photo_09_sm.webp",
+        "category": "yarn",
+        "alt": "מעבר בין סרטי קישוט לפקעות צמר צבעוניות"
+      },
+      {
+        "id": "10",
+        "file": "assets/photos/photo_10.webp",
+        "thumb": "assets/photos/photo_10_sm.webp",
+        "category": "sewing",
+        "alt": "מארז חוטי רקמה מטאליים"
+      }
+    ]
+  },
+  "websiteData": {}
+}
