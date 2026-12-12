@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* The lettering on the storefront sign; used only for the store name in the hero. */
+@font-face { font-family: "Guttman Keren"; src: url("./assets/fonts/guttman-keren-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+/*
+ * Meadowlark design system (see meadowlark/DESIGN.md).
+ * The pack and this site are light only.
+ * Marcellus and Urbanist have no Hebrew glyphs, so Frank Ruhl Libre and Assistant carry the Hebrew.
+ */
+:root {
+  --page: #f8f4ed;
+  --surface: #ffffff;
+  --sunken: #f1ebe0;
+  --ink: #1f3a46;
+  --muted: #4a5c63;
+  /* Darker than the design pack's hairlines, so edges and separations read clearly. */
+  --line: #d3c3a8;
+  --line-strong: #b29c78;
+  /* The pack\'s coral (#e8674a) is too light for IS 5568 AA as text or under white text, so it is deepened here. */
+  --primary: #ad3d25;
+  --primary-deep: #8f2f1b;
+  /* The edge of anything you type into or tick: at least 3:1 against the page. */
+  --control: #8a7556;
+  --secondary: #2e6b76;
+  --secondary-deep: #1f545e;
+  --secondary-fill: #2e6b76;
+  --tertiary: #e7a93c;
+  --on-accent: #ffffff;
+  --peach: #f4d9ce;
+  --sky: #cfe0e4;
+  --focus-ring: rgb(173 61 37 / 0.32);
+  --ok: #1f545e;
+  --ok-bg: #cfe0e4;
+  --warn: #1f3a46;
+  --warn-bg: #f8e6c2;
+  --bad: #a52f21;
+  --bad-bg: #f5ddd8;
+  --bar: #2e6b76;
+  --shadow-tint: 31 58 70;
+  --scrim: radial-gradient(ellipse 66% 70% at 50% 48%, rgb(248 244 237 / 0.95) 0%, rgb(248 244 237 / 0.84) 42%, rgb(248 244 237 / 0.34) 70%, rgb(248 244 237 / 0) 88%);
+  /* Height of the sticky public header: compact with the menu button, taller with the desktop links. */
+  --header-h: 3.875rem;
+  color-scheme: light;
+  /* Dashboard toasts in the site's colors. */
+  --toastify-font-family: "Urbanist Variable", "Assistant Variable", system-ui, sans-serif;
+  --toastify-text-color-light: var(--ink);
+  --toastify-color-success: var(--secondary);
+  --toastify-color-error: var(--bad);
+  --toastify-color-warning: var(--tertiary);
+}
+
+@media (min-width: 64rem) {
+  :root { --header-h: 4.125rem; }
+}
+
+@theme inline {
+  --color-bg: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control: var(--control);
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-deep);
+  --color-brand-ink: var(--on-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-deep: var(--secondary-deep);
+  --color-secondary-fill: var(--secondary-fill);
+  --color-tertiary: var(--tertiary);
+  --color-peach: var(--peach);
+  --color-sky: var(--sky);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-bar: var(--bar);
+
+  --font-sans: "Urbanist Variable", "Assistant Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Marcellus", "Frank Ruhl Libre Variable", Georgia, serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-tint) / 0.06);
+  --shadow-md: 0 1px 2px rgb(var(--shadow-tint) / 0.05), 0 12px 32px rgb(var(--shadow-tint) / 0.09);
+  --shadow-lg: 0 2px 4px rgb(var(--shadow-tint) / 0.05), 0 28px 64px rgb(var(--shadow-tint) / 0.12);
+
+  --container-page: 1080px;
+  --container-wide: 1200px;
+  --container-prose: 720px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 0.5rem); }
+  /* The page never scrolls sideways. "clip", unlike "hidden", leaves the sticky header working. */
+  html, body { overflow-x: clip; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: 0.01em; text-wrap: balance; }
+  h3, h4 { line-height: 1.28; }
+  ::selection { background: var(--peach); color: var(--ink); }
+  /* The coral ring; the transparent outline keeps focus visible in forced-colors mode. */
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 4px var(--focus-ring); }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  /* Phone numbers and time ranges never break mid-value. */
+  bdi[dir="ltr"] { white-space: nowrap; }
+}
+
+@layer components {
+  .page { width: 100%; max-width: var(--container-page); margin-inline: auto; padding-inline: min(1.25rem, 6.25vw); }
+  /* The negative scroll margin skips the section padding, so a nav link lands with the heading 1rem under the header. */
+  .section { --pad: 4rem; padding-block: var(--pad); scroll-margin-top: calc(0.5rem - var(--pad)); }
+  @media (min-width: 40rem) {
+    .page { padding-inline: 2rem; }
+    .section { --pad: 6rem; }
+  }
+
+  .heading { font-size: 1.875rem; }
+  @media (min-width: 56rem) { .heading { font-size: 2.25rem; } }
+  .lead { font-size: 1.1875rem; line-height: 1.75; color: var(--muted); max-width: 56ch; }
+  .link { color: var(--secondary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .link:hover { color: var(--secondary-deep); }
+
+  /* Square with a warm border that fills coral with a white check. */
+  .check { appearance: none; display: grid; place-content: center; width: 22px; height: 22px; flex: none; border: 2px solid var(--control); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+  .check::after { content: ""; width: 11px; height: 11px; transform: scale(0); transition: transform 180ms; background: var(--on-accent); clip-path: polygon(41% 74%, 84% 22%, 94% 32%, 42% 94%, 8% 58%, 18% 47%); }
+  .check:checked { background: var(--primary); border-color: var(--primary); }
+  .check:checked::after { transform: scale(1); }
+
+  /* The store name as on the shop sign: raspberry letters on a pale framed board, with the sign's roses and butterflies. */
+  .sign { position: relative; isolation: isolate; color: #aa2c55; background: #fcf5f5; padding: 0.55em 1.15em; border: 0.075em solid #aa2c55; border-radius: 0.06em; }
+  .sign h1 { font-family: "Guttman Keren", "Frank Ruhl Libre Variable", serif; font-weight: 700; letter-spacing: 0; line-height: 1.1; white-space: nowrap; }
+  .sign img { position: absolute; z-index: -1; height: auto; pointer-events: none; }
+
+  /* The loading screen's washes, dot grid and scattered flowers, turned down, behind the public site. */
+  .backdrop {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background:
+      radial-gradient(circle, rgb(31 58 70 / 0.055) 1px, transparent 1.6px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 55% 45% at 8% 6%, rgb(244 217 206 / 0.6) 0%, rgb(244 217 206 / 0) 100%),
+      radial-gradient(ellipse 60% 50% at 96% 14%, rgb(207 224 228 / 0.6) 0%, rgb(207 224 228 / 0) 100%),
+      radial-gradient(ellipse 65% 50% at 88% 98%, rgb(244 217 206 / 0.6) 0%, rgb(244 217 206 / 0) 100%),
+      radial-gradient(ellipse 55% 45% at 4% 94%, rgb(231 169 60 / 0.14) 0%, rgb(231 169 60 / 0) 100%);
+  }
+  .backdrop__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .backdrop__scatter { position: absolute; inset: 0; opacity: 0.5; }
+  .backdrop__bit { position: absolute; overflow: visible; animation: drift 9s ease-in-out infinite alternate; }
+
+  /* Coral through the sign's raspberry into teal, deepened enough for white text; a marigold edge on top. */
+  .site-footer { color: #fff; background: linear-gradient(to left, #bd4630 0%, #aa2c55 38%, #2e6b76 78%, #1f545e 100%); border-top: 4px solid var(--tertiary); }
+  /* Important: the brand mark carries its own color utilities. */
+  .site-footer :is(span, svg) { color: inherit !important; }
+  .site-footer :focus-visible { outline-color: #fff; }
+
+  /* The open-meadow hero: full-bleed art, a warm scrim opening the center. */
+  .hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding: clamp(1rem, 5vh, 4rem) 1.25rem; overflow: hidden; border-bottom: 3px solid var(--line-strong); }
+  .hero__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .hero__scrim { position: absolute; inset: 0; z-index: -1; background: var(--scrim); }
+}
+
+@keyframes drift { from { translate: 0 -0.3rem; } to { translate: 0 0.4rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .backdrop__bit { animation: none; }
+  * { transition: none !important; }
+}

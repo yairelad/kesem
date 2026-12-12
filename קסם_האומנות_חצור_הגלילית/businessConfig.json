@@ -1,0 +1,160 @@
+{
+  "businessName": "קסם האומנות חצור הגלילית",
+  "shareLink": "https://maps.app.goo.gl/oAz8fMDx1oqjJVAHA",
+  "resolvedMapsUrl": "https://www.google.com/maps/place/%D7%A7%D7%A1%D7%9D+%D7%94%D7%90%D7%95%D7%9E%D7%A0%D7%95%D7%AA%E2%80%AD/@32.9824702,35.5512321,17z/data=!3m1!4b1!4m6!3m5!1s0x151c21f1ba3185bb:0xdaa1d86df46cf9b9!8m2!3d32.9824702!4d35.5512321!16s%2Fg%2F11g_23nfy?entry=tts&g_ep=EgoyMDI2MTEzMC4wIOC7DCoASAFQAw%3D%3D&skid=d8288770-40ff-4f01-bd34-784d0d460883",
+  "mapsData": {
+    "id": "ChIJu4UxuvEhHBURufls9G3Yodo",
+    "types": [
+      "jewelry_store",
+      "point_of_interest",
+      "store",
+      "establishment"
+    ],
+    "nationalPhoneNumber": "04-686-0422",
+    "internationalPhoneNumber": "+972 4-686-0422",
+    "formattedAddress": "מעלה חוני המעגל 14, חצור הגלילית",
+    "location": {
+      "latitude": 32.9824702,
+      "longitude": 35.5512321
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=15754110938282523065&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+      "openNow": true,
+      "periods": [
+        {
+          "open": {
+            "day": 0,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 0,
+            "hour": 16,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 1,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 1,
+            "hour": 16,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 2,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 2,
+            "hour": 18,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 3,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 3,
+            "hour": 18,
+            "minute": 0
+          }
+        },
+        {
+          "open": {
+            "day": 4,
+            "hour": 9,
+            "minute": 0
+          },
+          "close": {
+            "day": 4,
+            "hour": 16,
+            "minute": 0
+          }
+        }
+      ],
+      "weekdayDescriptions": [
+        "יום ראשון: 9:00–16:00",
+        "יום שני: 9:00–16:00",
+        "יום שלישי: 9:00–18:00",
+        "יום רביעי: 9:00–18:00",
+        "יום חמישי: 9:00–16:00",
+        "יום שישי: סגור",
+        "יום שבת: סגור"
+      ],
+      "nextCloseTime": "2026-12-03T14:00:00Z"
+    },
+    "userRatingCount": 417,
+    "displayName": {
+      "text": "קסם האומנות חצור הגלילית",
+      "languageCode": "iw"
+    }
+  },
+  "media": {
+    "placesApiPhotos": [],
+    "galleryPhotos": [
+      {
+        "file": "photos/gallery_photo_01.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOTmwMLSiL6wkbMuiIPNmDn6z-w6l-lRn6z55FEGHeMHRkFvUMclSOT8kYgu6oonqMfC1c9BwOkcJbKu8u6z6zk9DnXokt4edbduwf-U05LJLKYMcyp3oXXyMjLppINagd4XTS=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_02.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QpL_ebTjpTW4Z5DRJy5DtFrJ6Y9EPYLMTNNe45bnUAImuykrNhrMSqepTHbuSbitRLxeAD6G8lJ66gVXRbxY6L9dkXL9RQ5ZYvxo9ugpOdFuq3HJRtH2oyWXI5atXgUn0cYYzQ=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_03.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QrZ1yGA7LFJ1ucsJpTzSKz77nD-W4BvaqUK4Rqmk9CbVyb11SRkXKxs2lZ_n1ACc9I9XYcYkG9dM9Yf6zmBD_zGu6OUyoiVvQlrBxBhVxWXTCDTYe1aeNMdfs6eq97Q8kD21Y=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_04.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R4CSUqr3MMYhNq_uZ1qjI7BRW8fUe4yqbhXh04pTXOum5ZUP0_TwSbTNeL209YJy1ej2GFM9S6N5-rVSfdaLizIY4CEuXDoV7LBXjPMTpR0rMvkUDzyWjIyhuoYx-2GDMNu5OYVg=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_05.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQx1zCtVykspRD1gdztR0hRhr_Cwa1NyHXOUi01ycUgd-eYvUW43O7uZg0h4a0IusyI6_duWD8E71DSE58zwcWlfy3dXHKM3uWAXM4AYDMBkmGUnW3C6-pr3tkx8sl9EYXoZXo=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_06.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sb2dS4Y3aMtiylsq7SpKqBn1tsY8CxQ5Yax9vtd3zSKRdzd2fLgDKdPnNRE-ZjdOC3s4IFe60DC-qkS49MV_n2Q97v4c42DmSQJW1ePuVB3-2k_dqGFyxmkzRx5E5pcF3vjrU=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_07.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SbPc2LTYERGVFnjUUf-5VmOjr0i7Gn81EYmETAkSUbVtWnw0BGVoS9Wpk20L3orNpB-83FJSGqE9gUNCN91HKEXEbAM_PB8hXjchAU5ok7PTSLh7Q9Rx2QDaWSZP6dkicZ6Z1V9g=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_08.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sgv83laqjmvVsEg8gbOmqWCoLAUcdF7SIZu1osaduU4KfWFpV8Ah9J5MdygpVHTRT-YxxKzxjXw_99-p5mwz89h8LedrQVdL3q4S36twlOf3BJqS8o9soEg8UTho5_8XLm-94=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_09.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SuWWTqZQ7QoJMCPZ9bes5Imp3c9Ddqg-dN8_ysyKaOnxMi_T-Ed9544vXTpWioU2mtALsSIjfxmltqVB_AD985U3nHnKnjD6AnBg9GW9LIMyrlQFJx5rzhrN7k_OsYg_vtznJ2ow=w1920-h1080-no"
+      },
+      {
+        "file": "photos/gallery_photo_10.jpg",
+        "type": "image",
+        "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TtY2bAW2qH71FVnXB4d1s0QG8V5rr7iGl9Yh0sK6kVEl7IYxtmFuPjEhsn-j6zGDjzcdJkIrZhRVT5To5Alk_cWcWNnxZHbok8RGW38aTAT8Ika7zfbL2MxrDa2PJQzs6U5StU=w1920-h1080-no"
+      }
+    ],
+    "galleryVideos": []
+  },
+  "websiteData": {}
+}

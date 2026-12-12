@@ -1,0 +1,29 @@
+/* The first-load screen. Inlined into index.html and painted before the app's stylesheet, so it uses no variables from it. */
+.splash {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; padding: 1.25rem; overflow: hidden;
+  /* Cream with soft washes of peach, sky and marigold under a faint dot grid. */
+  background:
+    radial-gradient(circle, rgb(31 58 70 / 0.07) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(ellipse 55% 45% at 8% 6%, #f4d9ce 0%, rgb(244 217 206 / 0) 100%),
+    radial-gradient(ellipse 60% 50% at 96% 14%, #cfe0e4 0%, rgb(207 224 228 / 0) 100%),
+    radial-gradient(ellipse 65% 50% at 88% 98%, #f4d9ce 0%, rgb(244 217 206 / 0) 100%),
+    radial-gradient(ellipse 55% 45% at 4% 94%, rgb(231 169 60 / 0.24) 0%, rgb(231 169 60 / 0) 100%),
+    #f8f4ed;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), box-shadow 0.85s;
+}
+.splash *, .splash { box-sizing: border-box; }
+.splash svg { display: block; overflow: visible; }
+.splash--leaving { transform: translateX(101%); box-shadow: -1.5rem 0 3rem rgb(31 58 70 / 0.22); pointer-events: none; }
+.splash .splash__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.splash__scatter { position: absolute; inset: 0; pointer-events: none; }
+.splash__bit { position: absolute; animation: splashDrift 6s ease-in-out infinite alternate; }
+/* The shop sign, sized like the hero's. */
+.splash__sign {
+  position: relative; flex: none; padding: 0.55em 1.15em; font-size: clamp(2rem, min(10.5vw, 11vh), 5.5rem);
+  color: #aa2c55; background: #fcf5f5; border: 0.075em solid #aa2c55; border-radius: 0.06em;
+}
+.splash__deco { position: absolute; }
+.splash .pencil { width: min(8em, 34vh); height: min(8em, 34vh); }
+.splash .loader { position: relative; }
+@keyframes splashDrift { from { translate: 0 -0.3rem; } to { translate: 0 0.4rem; } }
+@media (prefers-reduced-motion: reduce) { .splash { transition: none; } .splash__bit { animation: none; } }

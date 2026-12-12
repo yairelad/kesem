@@ -1,0 +1,32 @@
+/* The accessibility menu's modes (lib/a11y.ts). Unlayered, so they win over the design's own rules. */
+
+/* High contrast: black on white, deep link and button colors, no pictures behind text. */
+html.a11y-contrast {
+  --page: #fff; --surface: #fff; --sunken: #fff; --ink: #000; --muted: #000; --line: #000; --line-strong: #000; --control: #000;
+  --primary: #8a1c00; --primary-deep: #5c1200; --secondary: #00343d; --secondary-deep: #001f25; --secondary-fill: #00343d;
+  --peach: #ffe9e0; --sky: #e2f5f9; --ok: #00343d; --warn: #000; --bad: #8a0f00; --focus-ring: rgb(0 0 0 / 0.35);
+}
+html.a11y-contrast :is(.backdrop, .hero__media, .hero__scrim) { display: none; }
+html.a11y-contrast .site-footer { background: #000; }
+html.a11y-contrast .sign { color: #6d0f33; border-color: #6d0f33; background: #fff; }
+html.a11y-contrast .lead { color: #000; }
+
+/* Enlarged text: columns may shrink below their longest word, and words break rather than run off the page. */
+html.a11y-large { overflow-wrap: anywhere; }
+html.a11y-large #root .grid > * { min-width: 0; }
+/* The word-by-word text effect keeps each word whole; let a long one break too. */
+html.a11y-large #root span.whitespace-pre { white-space: pre-wrap; }
+html.a11y-large #root :is(th, td) { padding-inline: 0.25rem; }
+html.a11y-large #root bdi[dir="ltr"] { white-space: normal; }
+
+html.a11y-links a { text-decoration: underline !important; text-underline-offset: 0.2em; }
+
+html.a11y-font :is(body, h1, h2, h3, h4, button, input, select, textarea, .font-display, .sign h1) { font-family: Arial, "Segoe UI", sans-serif !important; letter-spacing: 0 !important; }
+html.a11y-font body { line-height: 1.8; }
+
+/* Not "none": toasts and dialogs wait for their animation to end before they leave. */
+html.a11y-still { scroll-behavior: auto !important; }
+html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after {
+  animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}

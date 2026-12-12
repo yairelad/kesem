@@ -1,0 +1,86 @@
+/*
+ * Motion for interactions, on the public site and in the dashboard alike.
+ * Unlayered on purpose: it has to win over Tailwind's narrower transition utilities on the same controls.
+ * Panels, menus and lists that need a leaving animation use components/ui/motion.tsx.
+ */
+
+/* Pressing: everything clickable gives under the finger and springs back. */
+:where(button, a[href], summary, select, input, textarea, label) {
+  transition: color 0.18s, background-color 0.18s, border-color 0.18s, box-shadow 0.2s, opacity 0.25s, translate 0.2s,
+    scale 0.3s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+:where(button:not(:disabled), a[href], summary, select:not(:disabled)):active { scale: 0.94; transition-duration: 0.06s; }
+.press-soft:active:not(:disabled) { scale: 0.98; }
+.check:active { scale: 0.85; }
+
+/* Appearing. "backwards" leaves no transform behind once the animation is over. */
+/* Toasts bring their own animation. */
+.enter, [role="alert"]:not(.Toastify *) { animation: enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.fade { animation: fade 0.3s ease backwards; }
+.pop { animation: pop 0.32s cubic-bezier(0.34, 1.8, 0.64, 1) backwards; }
+.grow-in { animation: grow 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: bottom; }
+.stagger > * { animation: enter 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.stagger > :nth-child(2) { animation-delay: 0.04s; }
+.stagger > :nth-child(3) { animation-delay: 0.08s; }
+.stagger > :nth-child(4) { animation-delay: 0.12s; }
+.stagger > :nth-child(5) { animation-delay: 0.16s; }
+.stagger > :nth-child(6) { animation-delay: 0.2s; }
+.stagger > :nth-child(n + 7) { animation-delay: 0.24s; }
+.stagger > .pop { animation: pop 0.32s cubic-bezier(0.34, 1.8, 0.64, 1) backwards; }
+
+@keyframes enter { from { opacity: 0; translate: 0 0.6rem; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { scale: 0.7; opacity: 0.3; } }
+@keyframes grow { from { scale: 1 0; } }
+
+/* The hero buttons: a light under the pointer, a ripple from the press, a lift, and an icon that leans where the button leads. */
+.hero-btn { position: relative; isolation: isolate; overflow: hidden; }
+.hero-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(6rem circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / 0.32), transparent 70%); opacity: 0; transition: opacity 0.25s; }
+.hero-btn:active::before { opacity: 1; }
+.hero-btn svg { transition: translate 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), rotate 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1); }
+.hero-btn--go:is(:focus-visible, :active) svg { translate: -0.35rem 0; }
+.hero-btn--nav:is(:focus-visible, :active) svg { rotate: -14deg; scale: 1.25; }
+@media (hover: hover) {
+  .hero-btn:hover { translate: 0 -3px; box-shadow: 0 10px 22px rgb(31 58 70 / 0.24); }
+  .hero-btn:hover::before { opacity: 1; }
+  .hero-btn--go:hover svg { translate: -0.35rem 0; }
+  .hero-btn--nav:hover svg { rotate: -14deg; scale: 1.25; }
+}
+.hero-btn__wave { position: absolute; left: var(--x); top: var(--y); z-index: -1; width: 1.5rem; aspect-ratio: 1; border-radius: 50%; background: currentColor; translate: -50% -50%; pointer-events: none; animation: wave 0.6s ease-out forwards; }
+@keyframes wave { from { scale: 0; opacity: 0.35; } to { scale: 16; opacity: 0; } }
+
+/* Desktop navigation: an underline that draws from the reading side. */
+.nav-link { background: linear-gradient(currentColor, currentColor) right calc(100% - 0.45rem) / 0 2px no-repeat; transition: background-size 0.28s, color 0.18s, scale 0.3s; }
+.nav-link:hover, .nav-link:focus-visible { background-size: 100% 2px; }
+
+/* Pictures that open: a slow zoom under the pointer. */
+.zoom img { transition: opacity 0.3s, scale 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .zoom:hover img { scale: 1.07; } }
+
+/* Dialogs and their backdrops open, and where the browser can keep them on top, close with motion. */
+dialog[open] { animation: dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+dialog[open]::backdrop { animation: fade 0.3s ease backwards; }
+@supports (overlay: auto) {
+  dialog { opacity: 0; scale: 0.94; transition: opacity 0.22s, scale 0.22s, overlay 0.22s allow-discrete, display 0.22s allow-discrete; }
+  dialog[open] { opacity: 1; scale: 1; }
+  dialog::backdrop { opacity: 0; transition: opacity 0.22s, overlay 0.22s allow-discrete, display 0.22s allow-discrete; }
+  dialog[open]::backdrop { opacity: 1; }
+}
+@keyframes dialog-in { from { opacity: 0; scale: 0.94; translate: 0 1rem; } }
+
+/* Fold-outs ("show as table"). */
+details[open] > :not(summary) { animation: enter 0.3s ease backwards; }
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .fade, .pop, .grow-in, .stagger > *, .stagger > .pop, [role="alert"]:not(.Toastify *), dialog[open], dialog[open]::backdrop, details[open] > :not(summary) { animation: none; }
+  dialog, dialog::backdrop, details::details-content { transition: none !important; }
+  :where(button, a[href], summary, select):active, .press-soft:active, .check:active { scale: none; }
+  .zoom:hover img { scale: none; }
+  .hero-btn:hover { translate: none; }
+  .hero-btn svg { transition: none; translate: none !important; rotate: none !important; scale: none !important; }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "kesem-haomanut",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build -c vite.server.config.ts",
+    "api": "vite build -c vite.server.config.ts && node --env-file-if-exists=.env dist-server/index.js",
+    "preview": "vite preview",
+    "test": "vite build -c vite.server.config.ts && node --test server/api.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/assistant": "^5.3.0",
+    "@fontsource-variable/frank-ruhl-libre": "^5.3.0",
+    "@fontsource-variable/urbanist": "^5.3.0",
+    "@fontsource/marcellus": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-toastify": "^11.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
