@@ -28,7 +28,7 @@ export default function Header() {
   const header = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const link = 'nav-link inline-flex min-h-11 min-w-11 items-center justify-center text-[0.9375rem] font-medium text-ink hover:text-brand'
-  const row = 'press-soft flex min-h-12 items-center justify-center border-b-2 border-line last:border-b-0 font-medium text-ink hover:text-brand'
+  const row = 'press-soft flex min-h-12 items-center justify-center border-b-2 border-line last:border-b-0 focus-visible:-outline-offset-4! font-medium text-ink hover:text-brand'
   // "Open now · closes at…" in full on desktop; on phones the state over a bare 24-hour time.
   const [state, detail] = status.label.split(' · ')
 
@@ -79,7 +79,8 @@ export default function Header() {
       <AnimatePresence>
       {open && <motion.nav id="mobile-menu" aria-label="תפריט" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b-2 border-line bg-bg shadow-lg lg:hidden"
         initial={hidden} animate={shown} exit={hidden} transition={still ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}>
-        <div className="page stagger grid">
+        {/* The links rise into place from below; clipped here, so that never counts as something to scroll. */}
+        <div className="page stagger grid overflow-clip">
           {sections.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className={row}>{label}</a>)}
         </div>
       </motion.nav>}
