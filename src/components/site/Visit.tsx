@@ -14,20 +14,22 @@ export default function Visit() {
       <h2 className="heading"><T>שעות והגעה</T></h2>
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
         <div>
-          <table className="w-full">
-            <caption className="sr-only">שעות פתיחה שבועיות</caption>
-            <tbody>
-              {DAY_NAMES.map((name, day) => {
-                const periods = hoursForWeekday(day)
-                return (
-                  <tr key={name} aria-current={day === today ? 'date' : undefined} className={cx('border-b-2 border-line', day === today && 'bg-peach font-bold')}>
-                    <th scope="row" className="px-3 py-2 text-start font-[inherit]"><T>{`יום ${name}${day === today ? ' (היום)' : ''}`}</T></th>
-                    <td className="px-3 py-2 text-end tabular-nums">{periods.length ? periods.map((p) => <bdi key={p.open} dir="ltr"><T>{`${toTime(p.open)}–${toTime(p.close)}`}</T></bdi>) : <T>סגור</T>}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-clip rounded-xl border-2 border-line">
+            <table className="w-full">
+              <caption className="sr-only">שעות פתיחה שבועיות</caption>
+              <tbody>
+                {DAY_NAMES.map((name, day) => {
+                  const periods = hoursForWeekday(day)
+                  return (
+                    <tr key={name} aria-current={day === today ? 'date' : undefined} className={cx('border-b-2 border-line last:border-b-0', day === today && 'bg-peach font-bold')}>
+                      <th scope="row" className="px-3 py-2 text-start font-[inherit]"><T>{`יום ${name}${day === today ? ' (היום)' : ''}`}</T></th>
+                      <td className="px-3 py-2 text-end tabular-nums">{periods.length ? periods.map((p) => <bdi key={p.open} dir="ltr"><T>{`${toTime(p.open)}–${toTime(p.close)}`}</T></bdi>) : <T>סגור</T>}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
           <p className="mt-2 text-sm text-muted"><T>בחגים ובערבי חג השעות עשויות להשתנות.</T></p>
           <ul className="mt-5 grid gap-2">
             <li className="flex gap-2"><MapPin className="mt-1 size-5 shrink-0 text-brand" aria-hidden /><span><T>{maps.formattedAddress}</T></span></li>
