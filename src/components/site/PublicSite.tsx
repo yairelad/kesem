@@ -44,8 +44,9 @@ export default function PublicSite() {
         <BloomDivider />
         <Visit />
       </main>
-      <footer className="site-footer pb-24 pt-12">
-        <div className="page grid gap-3">
+      <footer className="site-footer py-2">
+        {/* On narrow screens the left padding keeps the text clear of the accessibility button. */}
+        <div className="page flex flex-wrap items-center gap-x-6 max-lg:pl-20!">
         <Brand name={config.shortName} />
         <p><T>{`${config.businessName} · ${maps.formattedAddress} · `}</T><bdi dir="ltr"><T delay={0.4}>{maps.nationalPhoneNumber}</T></bdi></p>
         <p><a href="/accessibility" onClick={(e) => { e.preventDefault(); navigate('/accessibility') }} className="inline-flex min-h-11 items-center font-semibold underline">הצהרת נגישות</a></p>

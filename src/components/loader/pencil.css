@@ -58,5 +58,7 @@
 .loader { display: grid; place-items: center; color: #aa2c55; }
 
 .media { position: relative; display: block; overflow: hidden; background: var(--sunken, #f1ebe0); }
-.media > .loader { position: absolute; inset: 0; }
+.media > .loader { position: absolute; inset: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+/* The wrapper steps aside, so the pencil is sized against the frame itself and lands in its middle. */
+.media > .loader > div { display: contents; }
 .media > .loader .pencil { width: min(10em, 70%); height: min(10em, 70%); }
